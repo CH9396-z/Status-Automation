@@ -1,0 +1,19 @@
+# This file defines the reusable templates for automation logic.
+
+sprint_health_check_v2:
+  # This template gets all its data from a single, complex source.
+  source: jira_sprint_health_gadget
+  
+  # It defines the parameters it will PROVIDE to the rules engine.
+  provides:
+    - time_elapsed
+    - work_complete
+  
+  # The reusable ruleset that consumes the provided parameters.
+  rules:
+    - status: "🔴 Off Track"
+      condition: time_elapsed - work_complete > 20
+    - status: "🟡 At Risk"
+      condition: time_elapsed - work_complete > 10
+    - status: "🟢 On Track"
+      condition: 'True'

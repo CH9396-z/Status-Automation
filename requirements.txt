@@ -1,0 +1,10 @@
+# Core libraries for configuration, API requests, and HTML parsing
+PyYAML>=6.0
+requests>=2.28
+beautifulsoup4>=4.11
+
+# Library for parsing cron schedule strings
+croniter>=1.4
+
+# Library to automatically load variables from the .env file
+python-dotenv>=1.0

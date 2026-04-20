@@ -1,0 +1,46 @@
+# This is the master list of all automation jobs to run.
+# Sample task definitions for this repository. Replace these with your own task details before using in another environment.
+# The 'schedule' key uses standard cron format:
+# ┌───────────── minute (0 - 59)
+# │ ┌───────────── hour (0 - 23)
+# │ │ ┌───────────── day of the month (1 - 31)
+# │ │ │ ┌───────────── month (1 - 12)
+# │ │ │ │ ┌───────────── day of the week (0 - 6) (Sunday to Saturday)
+# │ │ │ │ │
+# * * * * *
+
+- task_name: "Squad#1 AdminTribe Sprint Health"
+  user: "AdminTribe"
+  enabled: true
+  schedule: "0 9 * * 1-5" # Runs once a day at 9:00 AM on weekdays (Mon-Fri).
+  template: sprint_health_check_v2
+
+  # Defines exactly where the final status should be written.
+  confluence_target:
+    page_id: '1105446260'
+    location: 
+      type: table_cell
+      table_index: 0   # 0 = the first table on the page
+      row: 1           # 1 = the second row (since indexing is 0-based)
+      column: 2        # 2 = the third column
+
+  # Provides the specific details required by the 'jira_sprint_health_gadget' source.
+  source_details:
+    board_id: '392'
+
+- task_name: "Squad#1 AdminTribe Sprint Health Verification"
+  user: "AdminTribe"
+  enabled: true
+  schedule: "0 9 * * 1-5" # Runs once a day on weekdays like the main task.
+  template: sprint_health_check_v2
+
+  confluence_target:
+    page_id: '1105446260'
+    location:
+      type: table_cell
+      table_index: 0
+      row: 1
+      column: 2
+
+  source_details:
+    board_id: '392'
