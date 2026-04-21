@@ -16,6 +16,14 @@ load_dotenv(ENV_FILE)
 
 CONFIG_ERRORS = []
 
+
+def _read_env(name):
+    value = os.getenv(name)
+    if value is None:
+        return None
+    value = value.strip()
+    return value or None
+
 def _read_int_env(name, default_value):
     raw_value = os.getenv(name)
     if raw_value is None:
@@ -46,14 +54,6 @@ REQUEST_TIMEOUT_SECONDS = _read_int_env('REQUEST_TIMEOUT_SECONDS', 30)
 MAX_REQUEST_RETRIES = _read_int_env('MAX_REQUEST_RETRIES', 3)
 CONFLUENCE_UPDATE_RETRIES = _read_int_env('CONFLUENCE_UPDATE_RETRIES', 2)
 EXECUTION_HISTORY_FILE_NAME = _read_env('EXECUTION_HISTORY_FILE') or 'artifacts/execution_history.json'
-
-
-def _read_env(name):
-    value = os.getenv(name)
-    if value is None:
-        return None
-    value = value.strip()
-    return value or None
 
 
 JIRA_URL = _read_env('JIRA_URL')

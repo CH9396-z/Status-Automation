@@ -1,5 +1,4 @@
 # This is the master list of all automation jobs to run.
-# Sample task definitions for this repository. Replace these with your own task details before using in another environment.
 # The 'schedule' key uses standard cron format:
 # ┌───────────── minute (0 - 59)
 # │ ┌───────────── hour (0 - 23)
@@ -9,6 +8,7 @@
 # │ │ │ │ │
 # * * * * *
 
+# Sample task definitions for this repository. Replace these with your own task details before using in another environment.
 - task_name: "Squad#1 AdminTribe Sprint Health"
   user: "AdminTribe"
   enabled: true
@@ -26,21 +26,4 @@
 
   # Provides the specific details required by the 'jira_sprint_health_gadget' source.
   source_details:
-    board_id: '392'
-
-- task_name: "Squad#1 AdminTribe Sprint Health Verification"
-  user: "AdminTribe"
-  enabled: true
-  schedule: "0 9 * * 1-5" # Runs once a day on weekdays like the main task.
-  template: sprint_health_check_v2
-
-  confluence_target:
-    page_id: '1105446260'
-    location:
-      type: table_cell
-      table_index: 0
-      row: 1
-      column: 2
-
-  source_details:
-    board_id: '392'
+    board_id: '2210'
